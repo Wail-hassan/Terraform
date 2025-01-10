@@ -20,7 +20,8 @@ resource "openstack_compute_instance_v2" "front" {
 }
 
 resource "openstack_compute_instance_v2" "worker" {
-  name        = "gamecube-worker"
+  count = 2
+  name        = "gamecube-worker-${count.index}"
   image_name  = var.image_name
   flavor_name = var.flavor_name
   key_pair    = "KubKey"
