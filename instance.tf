@@ -18,7 +18,7 @@ resource "openstack_networking_secgroup_rule_v2" "db_sg_rule" {
   protocol          = "tcp"
   port_range_min    = 5432
   port_range_max    = 5432
-  remote_ip_prefix  = "worker_fixed_ip/32"  # Replace worker_fixed_ip with the actual IP
+  remote_ip_prefix  = openstack_compute_instance_v2.worker.network.0.fixed_ip_v4
   security_group_id = openstack_networking_secgroup_v2.db_sg.id
 }
 
@@ -51,7 +51,7 @@ resource "openstack_compute_instance_v2" "db" {
   image_name  = var.image_name
   flavor_name = var.flavor_name
   key_pair    = "KubKey"
-  security_groups = ["default", data.openstack_networking_secgroup_v2.secgroup.name]
+  security_groups = ["default", openstack_networking_secgroup_v2.db_sg.name]
   metadata = {
     type = "db"
     groupe = "gamecube"
